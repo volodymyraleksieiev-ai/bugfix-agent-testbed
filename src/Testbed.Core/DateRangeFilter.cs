@@ -26,7 +26,7 @@ public static class DateRangeFilter
         }
 
         return events
-            .Where(e => e.OccurredAt > from && e.OccurredAt < to)
+            .Where(e => e.OccurredAt >= from && e.OccurredAt <= to)
             .ToList();
     }
 }
