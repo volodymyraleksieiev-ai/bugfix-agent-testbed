@@ -14,7 +14,7 @@ public static class Paginator
         ArgumentOutOfRangeException.ThrowIfNegative(totalItems);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageSize);
 
-        return totalItems / pageSize;
+        return (totalItems + pageSize - 1) / pageSize;
     }
 
     /// <summary>Returns a single page of items.</summary>
