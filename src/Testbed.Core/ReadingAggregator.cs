@@ -16,6 +16,11 @@ public static class ReadingAggregator
     {
         ArgumentNullException.ThrowIfNull(readings);
 
+        if (readings.Count == 0)
+        {
+            return new ReadingStatistics(0, 0, 0);
+        }
+
         return new ReadingStatistics(readings.Count, readings.Average(), readings.Max());
     }
 }
