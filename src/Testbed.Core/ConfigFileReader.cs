@@ -16,27 +16,29 @@ public static class ConfigFileReader
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
 
         Dictionary<string, string> values = new(StringComparer.OrdinalIgnoreCase);
-        StreamReader reader = new(path, Encoding.UTF8);
 
-        string? line;
-
-        while ((line = reader.ReadLine()) is not null)
+        using (StreamReader reader = new(path, Encoding.UTF8))
         {
-            string trimmed = line.Trim();
+            string? line;
 
-            if (trimmed.Length == 0 || trimmed.StartsWith('#'))
+            while ((line = reader.ReadLine()) is not null)
             {
-                continue;
+                string trimmed = line.Trim();
+
+                if (trimmed.Length == 0 || trimmed.StartsWith('#'))
+                {
+                    continue;
+                }
+
+                int separator = trimmed.IndexOf('=', StringComparison.Ordinal);
+
+                if (separator <= 0)
+                {
+                    continue;
+                }
+
+                values[trimmed[..separator].Trim()] = trimmed[(separator + 1)..].Trim();
             }
-
-            int separator = trimmed.IndexOf('=', StringComparison.Ordinal);
-
-            if (separator <= 0)
-            {
-                continue;
-            }
-
-            values[trimmed[..separator].Trim()] = trimmed[(separator + 1)..].Trim();
         }
 
         return values;
