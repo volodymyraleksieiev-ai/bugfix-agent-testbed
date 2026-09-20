@@ -21,7 +21,7 @@ public sealed class UserDirectory
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(login);
 
-        return _logins.Contains(login);
+        return _logins.Any(l => l.Equals(login, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>Finds a login and returns it in its stored spelling.</summary>
