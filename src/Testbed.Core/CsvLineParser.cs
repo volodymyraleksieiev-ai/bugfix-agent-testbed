@@ -2,8 +2,7 @@ namespace Testbed.Core;
 
 /// <summary>Splits a single line of comma-separated values into fields.</summary>
 /// <remarks>
-/// Follows RFC 4180: a field may be wrapped in double quotes, a comma inside a quoted field is part of
-/// the value, and a doubled quote (<c>""</c>) inside a quoted field stands for one literal quote.
+/// A field may be wrapped in double quotes, and a comma inside a quoted field is part of the value.
 /// Whitespace around an unquoted field is ignored.
 /// </remarks>
 public static class CsvLineParser
