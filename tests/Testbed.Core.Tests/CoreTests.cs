@@ -115,3 +115,36 @@ public sealed class ConfigFileReaderTests
         }
     }
 }
+
+public sealed class CsvLineParserTests
+{
+    [Fact]
+    public void Parse_SplitsAPlainLineIntoTrimmedFields()
+    {
+        Assert.Equal(["Ada", "ada@example.com", "London"], CsvLineParser.Parse("Ada, ada@example.com ,London"));
+    }
+}
+
+public sealed class CustomerImporterTests
+{
+    [Fact]
+    public void Import_ReadsEveryRowAfterTheHeader()
+    {
+        const string csv = "Name,Email,City\nAda Lovelace,ada@example.com,London\nGrace Hopper,grace@example.com,New York\n";
+
+        IReadOnlyList<Customer> customers = CustomerImporter.Import(csv);
+
+        Assert.Equal(
+            [
+                new Customer("Ada Lovelace", "ada@example.com", "London"),
+                new Customer("Grace Hopper", "grace@example.com", "New York"),
+            ],
+            customers);
+    }
+
+    [Fact]
+    public void Import_WhenARowHasTooFewColumns_Throws()
+    {
+        Assert.Throws<FormatException>(() => CustomerImporter.Import("Name,Email,City\nAda Lovelace,London\n"));
+    }
+}
