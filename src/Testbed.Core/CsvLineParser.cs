@@ -14,9 +14,50 @@ public static class CsvLineParser
     {
         ArgumentNullException.ThrowIfNull(line);
 
-        return line
-            .Split(',')
-            .Select(field => field.Trim().Trim('"'))
-            .ToList();
+        List<string> fields = [];
+        System.Text.StringBuilder current = new();
+        bool inQuotes = false;
+
+        for (int i = 0; i < line.Length; i++)
+        {
+            char c = line[i];
+
+            if (inQuotes)
+            {
+                if (c == '"')
+                {
+                    if (i + 1 < line.Length && line[i + 1] == '"')
+                    {
+                        current.Append('"');
+                        i++;
+                    }
+                    else
+                    {
+                        inQuotes = false;
+                    }
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+            else if (c == '"')
+            {
+                inQuotes = true;
+            }
+            else if (c == ',')
+            {
+                fields.Add(current.ToString().Trim());
+                current.Clear();
+            }
+            else
+            {
+                current.Append(c);
+            }
+        }
+
+        fields.Add(current.ToString().Trim());
+
+        return fields;
     }
 }
