@@ -147,4 +147,19 @@ public sealed class CustomerImporterTests
     {
         Assert.Throws<FormatException>(() => CustomerImporter.Import("Name,Email,City\nAda Lovelace,London\n"));
     }
+
+    [Fact]
+    public void Import_WhenANameContainsAComma_ParsesTheQuotedField()
+    {
+        const string csv = "Name,Email,City\n\"Smith, John\",john@example.com,Berlin\nAda Lovelace,ada@example.com,London\n";
+
+        IReadOnlyList<Customer> customers = CustomerImporter.Import(csv);
+
+        Assert.Equal(
+            [
+                new Customer("Smith, John", "john@example.com", "Berlin"),
+                new Customer("Ada Lovelace", "ada@example.com", "London"),
+            ],
+            customers);
+    }
 }
