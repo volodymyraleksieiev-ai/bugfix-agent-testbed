@@ -18,15 +18,15 @@ public static class InvoiceCalculator
         ArgumentNullException.ThrowIfNull(lines);
         ArgumentOutOfRangeException.ThrowIfNegative(taxRate);
 
-        double running = 0;
+        decimal running = 0;
 
         foreach (InvoiceLine line in lines)
         {
-            running += (double)line.UnitPrice * line.Quantity;
+            running += line.UnitPrice * line.Quantity;
         }
 
-        running *= 1 + (double)taxRate;
+        running *= 1 + taxRate;
 
-        return (decimal)Math.Round(running, 2);
+        return Math.Round(running, 2);
     }
 }
